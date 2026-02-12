@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Valentine’s Day ❤️</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+/* =============================
+   CHANGE HER NAME HERE
+============================= */
+:root{
+    --her-name: "HER_NAME";
+}
+
+/* =============================
+   Global Styling
+============================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+    overflow-x: hidden;
+    color: #fff;
+    text-align: center;
+}
+
+/* Floating Hearts */
+.heart {
+    position: fixed;
+    bottom: -10px;
+    color: rgba(255,255,255,0.7);
+    animation: float 10s linear infinite;
+}
+
+@keyframes float {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+}
+
+/* Sections */
+section {
+    padding: 80px 20px;
+}
+
+h1, h2 {
+    font-family: 'Dancing Script', cursive;
+}
+
+h1 {
+    font-size: 3rem;
+}
+
+h2 {
+    font-size: 2.2rem;
+    margin-bottom: 20px;
+}
+
+/* Buttons */
+button {
+    padding: 12px 25px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    margin: 10px;
+    transition: 0.3s;
+}
+
+.btn-love {
+    background: #ff4e88;
+    color: white;
+}
+
+.btn-love:hover {
+    box-shadow: 0 0 15px #fff;
+    transform: scale(1.1);
+}
+
+/* Popup */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.7);
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: #ff6f91;
+    padding: 30px;
+    border-radius: 20px;
+    max-width: 400px;
+    animation: pop 0.5s ease;
+}
+
+@keyframes pop {
+    from { transform: scale(0.5); opacity: 0;}
+    to { transform: scale(1); opacity: 1;}
+}
+
+/* Reasons */
+.reason {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: 0.6s;
+}
+
+.reason.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Proposal */
+#proposal {
+    position: relative;
+}
+
+#noBtn {
+    position: relative;
+}
+
+/* Footer */
+footer {
+    padding: 20px;
+    font-size: 0.9rem;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Background Music -->
+<audio id="bgMusic" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+<button onclick="toggleMusic()" class="btn-love" style="position:fixed;top:10px;right:10px;">🔊 Music</button>
+
+<!-- Floating Hearts Script -->
+<script>
+for(let i=0;i<30;i++){
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random()*100+"vw";
+    heart.style.fontSize = (Math.random()*20+10)+"px";
+    heart.style.animationDuration = (Math.random()*5+5)+"s";
+    document.body.appendChild(heart);
+}
+</script>
+
+<!-- Hero Section -->
+<section>
+    <h1>Happy Valentine’s Day, HER_NAME ❤️</h1>
+    <p>Every day with you is my favorite day.</p>
+    <button class="btn-love" onclick="openModal()">Click for a Surprise 💖</button>
+</section>
+
+<!-- Modal -->
+<div class="modal" id="loveModal">
+    <div class="modal-content">
+        <h2>My Dearest HER_NAME ❤️</h2>
+        <p>
+            You are my happiness, my peace, my forever love.
+            Every moment with you feels magical.
+            I am the luckiest husband in the world because I have you.
+        </p>
+        <button class="btn-love" onclick="closeModal()">Close</button>
+    </div>
+</div>
+
+<!-- Reasons Section -->
+<section>
+    <h2>10 Reasons I Love You, HER_NAME 💕</h2>
+    <div id="reasons">
+        <p class="reason">1. Your beautiful smile.</p>
+        <p class="reason">2. Your kind heart.</p>
+        <p class="reason">3. Your cute expressions.</p>
+        <p class="reason">4. The way you support me.</p>
+        <p class="reason">5. Your laugh.</p>
+        <p class="reason">6. Your caring nature.</p>
+        <p class="reason">7. Your strength.</p>
+        <p class="reason">8. Your intelligence.</p>
+        <p class="reason">9. Your love for us.</p>
+        <p class="reason">10. Because you are YOU, HER_NAME ❤️</p>
+    </div>
+</section>
+
+<!-- Quiz Section -->
+<section>
+    <h2>Fun Love Quiz 💘</h2>
+    <p>Who loves more?</p>
+    <button class="btn-love" onclick="alert('Obviously ME 😘')">Me</button>
+    <button class="btn-love" onclick="alert('Okay okay... maybe YOU ❤️')">You</button>
+</section>
+
+<!-- Proposal Section -->
+<section id="proposal">
+    <h2>HER_NAME, Will You Be My Valentine Forever? 💍</h2>
+    <button class="btn-love" onclick="celebrate()">YES ❤️</button>
+    <button class="btn-love" id="noBtn">No 😢</button>
+</section>
+
+<footer>
+    Made with ❤️ by Your Loving Husband
+</footer>
+
+<script>
+/* Modal Functions */
+function openModal(){
+    document.getElementById("loveModal").style.display="flex";
+}
+function closeModal(){
+    document.getElementById("loveModal").style.display="none";
+}
+
+/* Music */
+function toggleMusic(){
+    let music=document.getElementById("bgMusic");
+    if(music.paused){
+        music.play();
+    }else{
+        music.pause();
+    }
+}
+
+/* Animate Reasons */
+let reasons=document.querySelectorAll(".reason");
+window.addEventListener("scroll",()=>{
+    reasons.forEach((el,i)=>{
+        setTimeout(()=>{
+            el.classList.add("show");
+        }, i*300);
+    });
+});
+
+/* Celebration */
+function celebrate(){
+    alert("Yay!!! I love you forever HER_NAME ❤️");
+}
+
+/* Runaway No Button */
+let noBtn=document.getElementById("noBtn");
+noBtn.addEventListener("mouseover",()=>{
+    let x=Math.random()*300-150;
+    let y=Math.random()*200-100;
+    noBtn.style.transform=`translate(${x}px,${y}px)`;
+});
+</script>
+
+</body>
+</html>
